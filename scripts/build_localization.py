@@ -175,27 +175,44 @@ def download_blob(url: str, expected_hash: str) -> bytes:
     raise BuildError(str(last_error))
 
 
+def log(message: str) -> None:
+    print(message, flush=True)
+
+
+def log_progress(stage: str, completed: int, total: int) -> None:
+    interval = max(1, (total + 19) // 20)
+    if completed == total or completed % interval == 0:
+        log(f"{stage}: {completed}/{total}")
+
+
 def ensure_blobs(manifests: list[dict[str, Any]], cache_dir: Path) -> None:
-    needed: dict[str, str] = {}
+    assets: dict[str, str] = {}
     for manifest in manifests:
         for item in manifest["files"]:
             if Path(item["path"]).name.lower() == "desktop.ini":
                 continue
-            target = blob_path(cache_dir, item["hash"])
-            if target.is_file():
-                try:
-                    if digest_bytes(target.read_bytes()) == item["hash"]:
-                        continue
-                except OSError:
-                    pass
-            needed.setdefault(item["hash"], asset_url(manifest, item["path"]))
+            assets.setdefault(item["hash"], asset_url(manifest, item["path"]))
+
+    needed: dict[str, str] = {}
+    for digest, url in assets.items():
+        target = blob_path(cache_dir, digest)
+        if target.is_file():
+            try:
+                if digest_bytes(target.read_bytes()) == digest:
+                    continue
+            except OSError:
+                pass
+        needed[digest] = url
+
+    log(f"Blob cache: {len(assets) - len(needed)}/{len(assets)} verified; {len(needed)} to download.")
 
     if not needed:
         return
     cache_dir.mkdir(parents=True, exist_ok=True)
+    log(f"Downloading {len(needed)} unique asset blobs with up to {MAX_WORKERS} workers.")
     with ThreadPoolExecutor(max_workers=min(MAX_WORKERS, len(needed))) as pool:
         futures = {pool.submit(download_blob, url, digest): (digest, url) for digest, url in needed.items()}
-        for future in as_completed(futures):
+        for completed, future in enumerate(as_completed(futures), start=1):
             digest, _url = futures[future]
             data = future.result()
             target = blob_path(cache_dir, digest)
@@ -204,6 +221,7 @@ def ensure_blobs(manifests: list[dict[str, Any]], cache_dir: Path) -> None:
                 temp.write(data)
                 temp_path = Path(temp.name)
             temp_path.replace(target)
+            log_progress("Asset downloads", completed, len(needed))
 
 
 def read_blob(cache_dir: Path, digest: str) -> bytes:
@@ -293,38 +311,48 @@ def write_json(path: Path, value: Any) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def copy_manifest_files(
+    manifest: dict[str, Any],
+    cache_dir: Path,
+    localized_dir: Path,
+    description: str,
+) -> None:
+    files = [item for item in manifest["files"] if Path(item["path"]).name.lower() != "desktop.ini"]
+    log(f"{description}: copying {len(files)} files.")
+    for completed, item in enumerate(files, start=1):
+        target = localized_dir / item["path"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(read_blob(cache_dir, item["hash"]))
+        log_progress(f"{description} copy", completed, len(files))
+
+
 def overlay_jp(
     english_manifest: dict[str, Any],
     russian_manifest: dict[str, Any],
     cache_dir: Path,
     localized_dir: Path,
 ) -> None:
-    for item in english_manifest["files"]:
-        if Path(item["path"]).name.lower() == "desktop.ini":
-            continue
-        target = localized_dir / item["path"]
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(read_blob(cache_dir, item["hash"]))
+    copy_manifest_files(english_manifest, cache_dir, localized_dir, "UmaTL JP base")
 
-    for item in sorted(russian_manifest["files"], key=lambda entry: entry["path"]):
-        if item["size"] <= 2 or Path(item["path"]).name.lower() == "desktop.ini":
-            continue
-        russian_bytes = read_blob(cache_dir, item["hash"])
-        is_json = item["path"].lower().endswith(".json")
-        russian_value = valid_json_asset(russian_bytes) if is_json else None
-        if is_json and russian_value is None:
-            continue
-        if is_json and is_empty_json_stub(russian_value):
-            continue
-
-        target = localized_dir / item["path"]
-        target.parent.mkdir(parents=True, exist_ok=True)
-        if is_json and target.is_file():
-            english_value = valid_json_asset(target.read_bytes())
-            if english_value is not None:
-                write_json(target, merge_translations(english_value, russian_value))
-                continue
-        target.write_bytes(russian_bytes)
+    files = sorted(russian_manifest["files"], key=lambda entry: entry["path"])
+    log(f"Applying JP Russian overlay: {len(files)} manifest entries.")
+    for completed, item in enumerate(files, start=1):
+        if item["size"] > 2 and Path(item["path"]).name.lower() != "desktop.ini":
+            russian_bytes = read_blob(cache_dir, item["hash"])
+            is_json = item["path"].lower().endswith(".json")
+            russian_value = valid_json_asset(russian_bytes) if is_json else None
+            if not is_json or (russian_value is not None and not is_empty_json_stub(russian_value)):
+                target = localized_dir / item["path"]
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if is_json and target.is_file():
+                    english_value = valid_json_asset(target.read_bytes())
+                    if english_value is not None:
+                        write_json(target, merge_translations(english_value, russian_value))
+                    else:
+                        target.write_bytes(russian_bytes)
+                else:
+                    target.write_bytes(russian_bytes)
+        log_progress("JP overlay", completed, len(files))
 
 
 def contains_cyrillic(value: Any) -> bool:
@@ -354,16 +382,20 @@ def build_global_lookup(global_manifest: dict[str, Any] | None, cache_dir: Path)
     lookup: dict[str, str] = {}
     if global_manifest is None:
         return lookup
-    for item in sorted(global_manifest["files"], key=lambda entry: entry["path"]):
-        if (
-            item["size"] <= 2
-            or not item["path"].lower().endswith(".json")
-            or Path(item["path"]).name.lower() == "desktop.ini"
-        ):
-            continue
+    files = [
+        item
+        for item in sorted(global_manifest["files"], key=lambda entry: entry["path"])
+        if item["size"] > 2
+        and item["path"].lower().endswith(".json")
+        and Path(item["path"]).name.lower() != "desktop.ini"
+    ]
+    log(f"Indexing Russian strings from {len(files)} Global JSON files.")
+    for completed, item in enumerate(files, start=1):
         value = valid_json_asset(read_blob(cache_dir, item["hash"]))
         if value is not None:
             collect_global_lookup(value, lookup)
+        log_progress("Global string indexing", completed, len(files))
+    log(f"Indexed {len(lookup)} exact and normalized lookup keys.")
     return lookup
 
 
@@ -410,37 +442,44 @@ def overlay_global_port(
 ) -> None:
     global_json: dict[str, Any] = {}
     if global_manifest is not None:
-        for item in global_manifest["files"]:
-            if (
-                item["size"] <= 2
-                or not item["path"].lower().endswith(".json")
-                or Path(item["path"]).name.lower() == "desktop.ini"
-            ):
-                continue
+        files = [
+            item
+            for item in global_manifest["files"]
+            if item["size"] > 2
+            and item["path"].lower().endswith(".json")
+            and Path(item["path"]).name.lower() != "desktop.ini"
+        ]
+        log(f"Loading {len(files)} Global JSON files for path-based porting.")
+        for completed, item in enumerate(files, start=1):
             value = valid_json_asset(read_blob(cache_dir, item["hash"]))
             if value is not None:
                 global_json[item["path"]] = value
+            log_progress("Global JSON loading", completed, len(files))
 
-    for target in sorted(
+    targets = sorted(
         path for path in localized_dir.rglob("*") if path.is_file() and path.suffix.lower() == ".json"
-    ):
+    )
+    log(f"Porting Global translations to {len(targets)} UmaTL JSON files.")
+    for completed, target in enumerate(targets, start=1):
         relative_path = target.relative_to(localized_dir).as_posix()
         japanese_value = valid_json_asset(target.read_bytes())
-        if japanese_value is None or is_empty_json_stub(japanese_value):
-            continue
-        if relative_path in global_json:
-            japanese_value = port_global_value(global_json[relative_path], japanese_value)
-        write_json(target, replace_from_lookup(japanese_value, lookup))
+        if japanese_value is not None and not is_empty_json_stub(japanese_value):
+            if relative_path in global_json:
+                japanese_value = port_global_value(global_json[relative_path], japanese_value)
+            write_json(target, replace_from_lookup(japanese_value, lookup))
+        log_progress("JP JSON porting", completed, len(targets))
 
 
 def generate_index(localized_dir: Path, output_dir: Path, mode: str) -> None:
     repository = os.environ.get("GITHUB_REPOSITORY", "Lacki5891/umarusume-jp-ru-en")
     owner, repo = repository.split("/", 1)
     branch = "release" if mode == "jp" else "unpolished-release"
+    paths = sorted(
+        path for path in localized_dir.rglob("*") if path.is_file() and path.name.lower() != "desktop.ini"
+    )
+    log(f"Generating {mode} index for {len(paths)} localized files.")
     files = []
-    for path in sorted(localized_dir.rglob("*")):
-        if not path.is_file() or path.name.lower() == "desktop.ini":
-            continue
+    for completed, path in enumerate(paths, start=1):
         data = path.read_bytes()
         files.append(
             {
@@ -449,6 +488,7 @@ def generate_index(localized_dir: Path, output_dir: Path, mode: str) -> None:
                 "size": len(data),
             }
         )
+        log_progress("Index generation", completed, len(paths))
     index = {
         "base_url": (f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/localized_data"),
         "zip_url": f"https://codeload.github.com/{owner}/{repo}/zip/refs/heads/{branch}",
@@ -459,7 +499,7 @@ def generate_index(localized_dir: Path, output_dir: Path, mode: str) -> None:
 
 
 def skip_missing_jp(reason: str) -> int:
-    print(f"Skipping JP channel: {reason}")
+    log(f"Skipping JP channel: {reason}")
     write_changed_output(False)
     return 0
 
@@ -469,12 +509,14 @@ def run_build(args: argparse.Namespace) -> int:
     output_dir = Path(args.output_dir)
     state_file = Path(args.state_file or f"{args.cache_dir}/state_{args.mode}.json")
 
+    log(f"Starting {args.mode} localization build.")
+    log("Fetching Umarusume metadata.")
     try:
         umarusume_metadata = fetch_json(UMARUSUME_META_URL)
     except BuildError as error:
         if args.mode == "jp":
             return skip_missing_jp(f"Umarusume metadata is unavailable or invalid ({error})")
-        print(f"Umarusume metadata unavailable; building the UmaTL fallback ({error}).")
+        log(f"Umarusume metadata unavailable; building the UmaTL fallback ({error}).")
         umarusume_metadata = []
     if args.mode == "jp":
         jp_entry = get_umarusume_entry(umarusume_metadata, global_entry=False)
@@ -484,31 +526,39 @@ def run_build(args: argparse.Namespace) -> int:
         if not isinstance(jp_index_url, str) or not jp_index_url:
             return skip_missing_jp("the JP Russian entry has no index URL")
         try:
+            log("Fetching JP Russian index.")
             jp_manifest = fetch_manifest(jp_index_url)
         except BuildError as error:
             return skip_missing_jp(f"JP index is unavailable or invalid ({error})")
+        log(f"JP Russian index contains {len(jp_manifest['files'])} entries.")
     else:
         jp_manifest = None
 
+    log("Fetching UmaTL metadata.")
     try:
         umatl_metadata = fetch_json(UMATL_META_URL)
     except BuildError:
-        print("UmaTL metadata unavailable; using the configured JP English index.")
+        log("UmaTL metadata unavailable; using the configured JP English index.")
         umatl_index_url = UMATL_JP_INDEX_URL
     else:
         umatl_index_url = resolve_umatl_index(umatl_metadata)
+    log("Fetching UmaTL JP English index.")
     english_manifest = fetch_manifest(umatl_index_url)
+    log(f"UmaTL JP index contains {len(english_manifest['files'])} entries.")
 
     global_manifest = None
     if args.mode == "gl-port":
         global_entry = get_umarusume_entry(umarusume_metadata, global_entry=True)
         if global_entry is not None and isinstance(global_entry.get("index"), str):
             try:
+                log("Fetching Global Russian index.")
                 global_manifest = fetch_manifest(global_entry["index"])
             except BuildError as error:
-                print(f"Global Russian index unavailable; continuing with UmaTL ({error}).")
+                log(f"Global Russian index unavailable; continuing with UmaTL ({error}).")
+            else:
+                log(f"Global Russian index contains {len(global_manifest['files'])} entries.")
         else:
-            print("Global Russian index not listed; continuing with UmaTL.")
+            log("Global Russian index not listed; continuing with UmaTL.")
 
     sources: list[tuple[str, dict[str, Any]]] = [("umatl-jp", english_manifest)]
     if args.mode == "jp" and jp_manifest is not None:
@@ -521,6 +571,7 @@ def run_build(args: argparse.Namespace) -> int:
         return 0
 
     manifests = [manifest for _name, manifest in sources]
+    log("Checking cached asset blobs.")
     ensure_blobs(manifests, cache_dir)
 
     localized_dir = output_dir / "localized_data"
@@ -532,19 +583,16 @@ def run_build(args: argparse.Namespace) -> int:
         assert jp_manifest is not None
         overlay_jp(english_manifest, jp_manifest, cache_dir, localized_dir)
     else:
-        for item in english_manifest["files"]:
-            if Path(item["path"]).name.lower() == "desktop.ini":
-                continue
-            target = localized_dir / item["path"]
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(read_blob(cache_dir, item["hash"]))
+        copy_manifest_files(english_manifest, cache_dir, localized_dir, "UmaTL JP base")
         lookup = build_global_lookup(global_manifest, cache_dir)
         overlay_global_port(localized_dir, global_manifest, cache_dir, lookup)
 
+    log("All localization files are ready; generating output index.")
     generate_index(localized_dir, output_dir, args.mode)
+    log("Saving successful build state.")
     save_state(state_file, fingerprint)
     write_changed_output(True)
-    print(f"Built {args.mode} localization in {output_dir}")
+    log(f"Built {args.mode} localization in {output_dir}")
     return 0
 
 
