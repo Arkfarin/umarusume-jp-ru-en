@@ -15,6 +15,10 @@ This repository builds two Hachimi / Hachimi Edge translation channels for the J
 | Рус + Англ (Основной)      | `release`            | Official `umarusume-jp` Russian translations overlaid on UmaTL (JP) whenever the JP source is available. |
 | Рус + Англ (Портированный) | `unpolished-release` | A continuously automated port of UmaRUsume Global Russian translations to JP, overlaid on UmaTL (JP).    |
 
+## Sources and disclaimer
+
+Russian translations are sourced from the [UmaRUsume Telegram channel](https://t.me/umaRUsume); the English fallback comes from [UmaTL's Hachimi English project](https://github.com/UmaTL/hachimi-tl-en). This is an independent, fan-made automation for the Russian-speaking community and is not affiliated with or endorsed by UmaRUsume or UmaTL. English text is a fallback for untranslated content, for users who can read English when needed.
+
 The channel metadata is in [`meta.json`](meta.json). Sources are checked daily at **08:00 UTC+6 (02:00 UTC)**.
 
 ## Install with Hachimi or Hachimi Edge
