@@ -1,0 +1,70 @@
+name: Build localization
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: jp
+            branch: release
+            label: "Рус + Англ (Основной)"
+
+          - mode: gl-port
+            branch: unpolished-release
+            label: "Рус + Англ (Портированный)"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install dependencies
+        run: uv sync --locked --no-dev --no-install-project
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .cache/blobs
+            .cache/state_${{ matrix.mode }}.json
+          key: hachimi-cache-${{ matrix.mode }}-${{ github.run_id }}
+          restore-keys: |
+            hachimi-cache-${{ matrix.mode }}-
+            hachimi-cache-
+
+      - name: Build localization
+        id: build
+        run: >-
+          uv run --locked --no-sync python scripts/build_localization.py
+          --mode ${{ matrix.mode }}
+          --state-file .cache/state_${{ matrix.mode }}.json
+
+      - name: Publish single-commit branch
+        if: steps.build.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          cd dist
+          git init -b "${{ matrix.branch }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git commit -m "Build ${{ matrix.label }}"
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git config http.https://github.com/.extraheader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w 0)"
+          git push --force origin "${{ matrix.branch }}"

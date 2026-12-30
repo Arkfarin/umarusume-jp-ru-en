@@ -1,0 +1,16 @@
+[project]
+name = "umarusume-jp-ru-en"
+version = "0.1.0"
+description = "Hybrid Russian and English localization builder for Hachimi"
+requires-python = ">=3.12"
+dependencies = ["blake3==1.0.8"]
+
+[dependency-groups]
+dev = ["ruff>=0.14"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

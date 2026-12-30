@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Рус + Англ (Основной)",
+    "index": "https://raw.githubusercontent.com/Arkfarin/umarusume-jp-ru-en/release/index.json",
+    "short_desc": "JP русификатор Umarusume с английским фоллбэком UmaTL для JP-версии игры.",
+    "language": "ru"
+  },
+  {
+    "name": "Рус + Англ (Портированный)",
+    "index": "https://raw.githubusercontent.com/Arkfarin/umarusume-jp-ru-en/unpolished-release/index.json",
+    "short_desc": "Автоматический порт русификатора Umarusume (Global) на JP-версию с английским фоллбэком UmaTL.",
+    "language": "ru"
+  }
+]
