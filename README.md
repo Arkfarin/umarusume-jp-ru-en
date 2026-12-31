@@ -17,9 +17,9 @@ This repository builds two Hachimi / Hachimi Edge translation channels for the J
 
 ## Sources and disclaimer
 
-Russian translations are sourced from the [UmaRUsume Telegram channel](https://t.me/umaRUsume); the English fallback comes from [UmaTL's Hachimi English project](https://github.com/UmaTL/hachimi-tl-en). This is an independent, fan-made automation for the Russian-speaking community and is not affiliated with or endorsed by UmaRUsume or UmaTL. English text is a fallback for untranslated content, for users who can read English when needed.
+Russian translations are sourced from the [UmaRUsume Telegram channel](https://t.me/umaRUsume); the English fallback comes from [UmaTL's Hachimi English project](https://github.com/UmaTL/hachimi-tl-en), and key mapping between Global and JP in the ported channel relies on [Umachimi-ID (JP)](https://github.com/Xmatography/umachimi-id) and [Umachimi-ID (Global)](https://github.com/1kazuu/umachimi-id-glb). This is an independent, fan-made automation for the Russian-speaking community and is not affiliated with, endorsed by, or an official project of UmaRUsume, UmaTL, or Umachimi-ID. English text is a fallback for untranslated content, for users who can read English when needed.
 
-The channel metadata is in [`meta.json`](meta.json). Sources are checked daily at **08:00 UTC+6 (02:00 UTC)**.
+The channel metadata is in [`meta.json`](meta.json). Sources are checked and built daily at **08:00 UTC+6 (02:00 UTC)**.
 
 ## Install with Hachimi or Hachimi Edge
 
@@ -33,6 +33,7 @@ Choose the main channel for the JP-specific Russian source with English fallback
 
 ## Build configuration
 
-GitHub Actions builds each mode independently. The builder caches verified BLAKE3 content-addressed assets, checks upstream manifests for changes, and publishes each generated Hachimi pack to its corresponding branch as a single-commit force-push.
+GitHub Actions builds each mode independently. The builder caches BLAKE3-verified assets, tracks upstream manifest changes, and publishes each generated Hachimi pack to its corresponding branch as a single-commit force-push.
 
 To run a build locally, install [uv](https://docs.astral.sh/uv/), run `uv sync --locked --no-install-project`, then use `uv run --no-sync python scripts/build_localization.py --mode jp` or `uv run --no-sync python scripts/build_localization.py --mode gl-port`. Ruff is included in the development dependency group and can be run with `uv run --no-sync ruff check .`.
+
