@@ -633,42 +633,97 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("jp", "gl-port"), default="jp")
     parser.add_argument("--cache-dir", type=Path, default=Path(".cache"))
-    parser.add_argument("--out-dir", type=Path, default=Path("dist/localized_data"))
-    parser.add_argument("--state-file", type=Path, default=Path(".cache/build_state.json"))
+    parser.add_argument(
+        "--output-dir",
+        "--out-dir",
+        dest="output_dir",
+        type=Path,
+        default=Path("dist"),
+    )
+    parser.add_argument("--state-file", type=Path)
     parser.add_argument("--force", action="store_true")
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.state_file is None:
+        args.state_file = args.cache_dir / f"state_{args.mode}.json"
+    return args
+
+
+def generate_index(localized_dir: Path, output_dir: Path, mode: str) -> None:
+    repository = os.environ.get("GITHUB_REPOSITORY", "Arkfarin/umarusume-jp-ru-en")
+    owner, repo = repository.split("/", 1)
+    branch = "release" if mode == "jp" else "unpolished-release"
+    files = []
+    paths = sorted(
+        localized_dir.rglob("*"),
+        key=lambda path: path.relative_to(localized_dir).as_posix(),
+    )
+    for path in paths:
+        if not path.is_file() or path.name.lower() == "desktop.ini":
+            continue
+        digest = blake3()
+        size = 0
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                digest.update(chunk)
+                size += len(chunk)
+        files.append(
+            {
+                "path": path.relative_to(localized_dir).as_posix(),
+                "hash": digest.hexdigest(),
+                "size": size,
+            }
+        )
+    index = {
+        "base_url": (
+            f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/localized_data"
+        ),
+        "zip_url": f"https://codeload.github.com/{owner}/{repo}/zip/refs/heads/{branch}",
+        "zip_dir": f"{repo}-{branch}/localized_data",
+        "files": files,
+    }
+    output_dir.mkdir(parents=True, exist_ok=True)
+    write_json(output_dir / "index.json", index)
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
 
     umarusume_meta = fetch_json(UMARUSUME_META_URL)
-    umatl_meta = fetch_json(UMATL_META_URL)
 
-    jp_ru_entry = get_umarusume_entry(umarusume_meta, global_entry=False)
-    gl_ru_entry = get_umarusume_entry(umarusume_meta, global_entry=True)
-    if jp_ru_entry is None or not isinstance(jp_ru_entry.get("index"), str):
-        raise BuildError("Missing JP Russian entry in Umarusume metadata")
-
-    jp_ru_manifest = fetch_manifest(jp_ru_entry["index"])
-    umatl_jp_manifest = fetch_manifest(resolve_umatl_index(umatl_meta))
-
-    manifests_to_cache: list[tuple[str, dict[str, Any]]] = [
-        ("umatl_jp", umatl_jp_manifest),
-        ("umarusume_jp", jp_ru_manifest),
-    ]
-
+    jp_ru_manifest: dict[str, Any] | None = None
     gl_ru_manifest: dict[str, Any] | None = None
     id_jp_manifest: dict[str, Any] | None = None
     id_gl_manifest: dict[str, Any] | None = None
 
+    if args.mode == "jp":
+        jp_ru_entry = get_umarusume_entry(umarusume_meta, global_entry=False)
+        if jp_ru_entry is None or not isinstance(jp_ru_entry.get("index"), str):
+            log("Skipping JP build: missing JP Russian entry in Umarusume metadata.")
+            write_changed_output(False)
+            return 0
+        try:
+            jp_ru_manifest = fetch_manifest(jp_ru_entry["index"])
+        except BuildError as error:
+            log(f"Skipping JP build: unable to fetch JP Russian index: {error}")
+            write_changed_output(False)
+            return 0
+
+    umatl_meta = fetch_json(UMATL_META_URL)
+    umatl_jp_manifest = fetch_manifest(resolve_umatl_index(umatl_meta))
+    manifests_to_cache: list[tuple[str, dict[str, Any]]] = [
+        ("umatl_jp", umatl_jp_manifest),
+    ]
+    if jp_ru_manifest is not None:
+        manifests_to_cache.append(("umarusume_jp", jp_ru_manifest))
+
     if args.mode == "gl-port":
+        gl_ru_entry = get_umarusume_entry(umarusume_meta, global_entry=True)
         if gl_ru_entry is None or not isinstance(gl_ru_entry.get("index"), str):
             raise BuildError("Missing Global Russian entry in Umarusume metadata")
         gl_ru_manifest = fetch_manifest(gl_ru_entry["index"])
         manifests_to_cache.append(("umarusume_gl", gl_ru_manifest))
 
-        id_jp_url, id_gl_url = resolve_umachimi_indexes(umarusume_meta)
+        id_jp_url, id_gl_url = resolve_umachimi_indexes(umatl_meta)
         try:
             id_gl_manifest = fetch_manifest(id_gl_url)
             id_jp_manifest = fetch_manifest(id_jp_url)
@@ -685,25 +740,28 @@ def main(argv: list[str] | None = None) -> int:
 
     ensure_blobs([manifest for _name, manifest in manifests_to_cache], args.cache_dir)
 
-    if args.out_dir.exists():
-        shutil.rmtree(args.out_dir)
+    localized_dir = args.output_dir / "localized_data"
+    if localized_dir.exists():
+        shutil.rmtree(localized_dir)
 
     if args.mode == "jp":
-        overlay_jp(umatl_jp_manifest, jp_ru_manifest, args.cache_dir, args.out_dir)
+        assert jp_ru_manifest is not None
+        overlay_jp(umatl_jp_manifest, jp_ru_manifest, args.cache_dir, localized_dir)
     else:
         assert gl_ru_manifest is not None
         port_global_to_jp(
             umatl_jp_manifest,
             gl_ru_manifest,
             args.cache_dir,
-            args.out_dir,
+            localized_dir,
             id_jp_manifest=id_jp_manifest,
             id_gl_manifest=id_gl_manifest,
         )
 
+    generate_index(localized_dir, args.output_dir, args.mode)
     save_state(args.state_file, fingerprint)
     write_changed_output(True)
-    log(f"Build completed ({args.mode}) -> {args.out_dir}")
+    log(f"Build completed ({args.mode}) -> {args.output_dir}")
     return 0
 
 

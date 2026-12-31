@@ -50,6 +50,7 @@ jobs:
         run: >-
           uv run --locked --no-sync python scripts/build_localization.py
           --mode ${{ matrix.mode }}
+          --output-dir dist
           --state-file .cache/state_${{ matrix.mode }}.json
 
       - name: Publish single-commit branch
