@@ -48,7 +48,7 @@ jobs:
       - name: Build localization
         id: build
         run: >-
-          uv run --locked --no-sync python scripts/build_localization.py
+          uv run --locked --no-sync python build_localization.py
           --mode ${{ matrix.mode }}
           --output-dir dist
           --state-file .cache/state_${{ matrix.mode }}.json
