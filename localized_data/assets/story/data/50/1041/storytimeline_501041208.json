@@ -1,0 +1,45 @@
+{
+  "no_wrap": true,
+  "text_block_list": [
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Раз... два, раз... два!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "И вот... финишная прямая!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Я достигла крутой вершины в 3 600<n>метров!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Если я выиграю сегодняшний<n> забег... я вполне\nмогу быть<n> стайером, верно?"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Это будет означать, что я<n>полностью покорила\nтрассу Bakushin,<n>верно?!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "3 600 метров для меня больше не<n>препятствие, я\nпробегу их<n>безупречно!",
+      "choice_data_list": [
+        "...Ага!",
+        "...Ага!"
+      ]
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Это твоя причуда, Тренер? Спасибо<n>тебе за\nободряющий кивок!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Вперёд, я!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Сегодня родится стайер с<n>неимоверной скоростью!"
+    }
+  ]
+}

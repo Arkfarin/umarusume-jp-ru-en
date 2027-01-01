@@ -1,0 +1,45 @@
+{
+  "text_block_list": [
+    {
+      "name": "Tokai Teio",
+      "text": "Фууууу! Как горько!"
+    },
+    {
+      "name": "Symboli Rudolf",
+      "text": "Поэтому я и сказала тебе добавить сахар\n<n>и молоко."
+    },
+    {
+      "name": "Tokai Teio",
+      "text": "Ой-ой, но ты же никогда этого не\n<n>добавляешь, Президент!"
+    },
+    {
+      "name": "Tokai Teio",
+      "text": "Я хочу пить кофе так же, как и ты!"
+    },
+    {
+      "name": "Symboli Rudolf",
+      "text": "Вот как..."
+    },
+    {
+      "name": "Symboli Rudolf",
+      "text": "Что ж, должна признать, сегодняшний кофе\n<n>особенно терпкий."
+    },
+    {
+      "name": "Symboli Rudolf",
+      "text": "Пожалуй, я сама добавлю немного сахара."
+    },
+    {
+      "name": "Tokai Teio",
+      "text": "А? Правда?"
+    },
+    {
+      "name": "Tokai Teio",
+      "text": "Тогда и я добавлю!"
+    },
+    {
+      "name": "Symboli Rudolf",
+      "text": "...Хех."
+    }
+  ],
+  "no_wrap": true
+}

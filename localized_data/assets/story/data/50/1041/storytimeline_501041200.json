@@ -1,0 +1,50 @@
+{
+  "no_wrap": true,
+  "text_block_list": [
+    {
+      "text": "Наконец-то настало время для<n>Сакуры Бакусин-О\nучаствовать в её<n>дебютном забеге!",
+      "color_text_info_list": [
+        "Мейк Дебют"
+      ]
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Наконец-то..."
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Наконец-то! Мой дебютный забег!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Мой величайший вызов! Время пришло!",
+      "choice_data_list": [
+        "Ты кажешься накачанным.",
+        "Ты кажешься накачанным."
+      ]
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Именно!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Сначала я произведу фурор<n>идеальным дебютом, а\nзатем все<n>будут такие..."
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "<i>АХ!</i>",
+      "choice_data_list": [
+        "!?"
+      ]
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Я готова преподнести им сюрприз<n>всей их жизни!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Время для моего славного дебюта!"
+    }
+  ]
+}

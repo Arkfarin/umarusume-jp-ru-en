@@ -1,0 +1,27 @@
+{
+  "no_wrap": true,
+  "text_block_list": [
+    {
+      "name": "Chairwoman Akikawa",
+      "text": "Ха-ха-ха! Я ждала вас, Тренер\n<n><username>!"
+    },
+    {
+      "name": "Chairwoman Akikawa",
+      "text": "Ваше лицо говорит мне, что вы готовы\n<n>к испытанию... Хорошо! Именно это\n<n>я и хочу видеть."
+    },
+    {
+      "name": "Chairwoman Akikawa",
+      "text": "Примите к сведению! У меня для вас\n<n>лишь один совет."
+    },
+    {
+      "name": "Chairwoman Akikawa",
+      "text": "Верьте в силу вашей Умы и\n<n>одержите победу вместе!",
+      "choice_data_list": [
+        "Так и сделаю!"
+      ]
+    },
+    {
+      "text": "Финалы URA... Наконец-то врата\n<n>финалов откроются!"
+    }
+  ]
+}

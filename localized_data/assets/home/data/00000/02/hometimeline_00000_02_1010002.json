@@ -1,0 +1,29 @@
+{
+  "text_block_list": [
+    {
+      "name": "Taiki Shuttle",
+      "text": "Привет, Пёрл! Как дела?"
+    },
+    {
+      "name": "Seeking the Pearl",
+      "text": "<i>Как дела?</i> Хм... О! <i>Да, я танцую!</i>"
+    },
+    {
+      "name": "Taiki Shuttle",
+      "text": "Ооо! Здорово! Давай сегодня вечером потусим!"
+    },
+    {
+      "name": "Seeking the Pearl",
+      "text": "<i>Потусим?</i> Ха-ха! <i>Давай устроим роскошный вечер!</i>"
+    },
+    {
+      "name": "Taiki Shuttle",
+      "text": "О, да! Потрясающе! Жду не дождусь!"
+    },
+    {
+      "name": "Seeking the Pearl",
+      "text": "Хех... Вижу, ты говоришь на универсальном языке!"
+    }
+  ],
+  "no_wrap": true
+}

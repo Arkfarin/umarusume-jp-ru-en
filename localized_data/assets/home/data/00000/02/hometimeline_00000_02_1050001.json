@@ -1,0 +1,45 @@
+{
+  "text_block_list": [
+    {
+      "name": "Winning Ticket",
+      "text": "Тайшин, Тайшин! Сыграй со мной в<n>сиритори!"
+    },
+    {
+      "name": "Narita Taishin",
+      "text": "Нет, я играю в игру."
+    },
+    {
+      "name": "Winning Ticket",
+      "text": "Да лааадно! Что для тебя важнее, эта<n>игра или я?!"
+    },
+    {
+      "name": "Narita Taishin",
+      "text": "...Трещишь."
+    },
+    {
+      "name": "Winning Ticket",
+      "text": "Ура-а! Я выиграла! Слов на «ь» не<n>бывает! Если бы\nслушала, то знала бы!"
+    },
+    {
+      "name": "Narita Taishin",
+      "text": "Сорян, плохая память."
+    },
+    {
+      "name": "Winning Ticket",
+      "text": "Дааа! Я снова выиграла! Разве не<n>поразителен мой\nгений?!"
+    },
+    {
+      "name": "Narita Taishin",
+      "text": "Ага, крайне удивляет."
+    },
+    {
+      "name": "Winning Ticket",
+      "text": "Еее! Три победы подряд! Надо срочно<n>рассказать\nХаяхидэ!"
+    },
+    {
+      "name": "Narita Taishin",
+      "text": "Ага. Хорошая идея. Иди и рассказывай."
+    }
+  ],
+  "no_wrap": true
+}

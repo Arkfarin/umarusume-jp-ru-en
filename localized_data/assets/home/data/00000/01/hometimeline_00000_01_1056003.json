@@ -1,0 +1,21 @@
+{
+  "text_block_list": [
+    {
+      "name": "Matikanefukukitaru",
+      "text": "Нья-хе-хе-хе! ♪"
+    },
+    {
+      "name": "Matikanefukukitaru",
+      "text": "Ну как? Какая у меня улыбка? Говорят,<n>удача\nприходит к самым весёлым!"
+    },
+    {
+      "name": "Matikanefukukitaru",
+      "text": "А теперь твоя очередь! Вот так,<n>подними руки и..."
+    },
+    {
+      "name": "Matikanefukukitaru",
+      "text": "Щекочу-щекочу-щекочу! Смех принесёт<n>тебе ещё\n<i>больше</i> удачи! ♪"
+    }
+  ],
+  "no_wrap": true
+}

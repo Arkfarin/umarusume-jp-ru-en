@@ -1,0 +1,44 @@
+{
+  "no_wrap": true,
+  "text_block_list": [
+    {
+      "name": "Sakura Bakushin O",
+      "text": "<i>Ух... Ух...</i>"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "<i>Ха... ха!</i>"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Раз, два, раз, два... Вот это уже<n>лучше!",
+      "choice_data_list": [
+        "Может, передохнёшь?"
+      ]
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Не нужно! Я к этому готова!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Я всё ещё в забеге!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Я на середине 3600-метрового<n>финиша!",
+      "choice_data_list": [
+        "В-вот именно!",
+        "В-вот именно!"
+      ]
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Я выиграю CBC Sho точно так же,<n>как выиграла\nHakodate Sprint Stakes!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Раз, два, раз, два!"
+    }
+  ]
+}

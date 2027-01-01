@@ -1,0 +1,49 @@
+{
+  "text_block_list": [
+    {
+      "name": "Winning Ticket",
+      "text": "………………"
+    },
+    {
+      "name": "Narita Taishin",
+      "text": "………………"
+    },
+    {
+      "name": "Biwa Hayahide",
+      "text": "...Ну же, Тайшин. Мы ведь договорились,<n> что\nпервой скажешь ты?"
+    },
+    {
+      "name": "Narita Taishin",
+      "text": "Д-да тихо ты. Я как раз собиралась!"
+    },
+    {
+      "name": "Narita Taishin",
+      "text": "Э-э... Тикет, ну... С днём ро..."
+    },
+    {
+      "name": "Winning Ticket",
+      "text": "СПАСИ-И-ИБО!"
+    },
+    {
+      "name": "Narita Taishin",
+      "text": "Да дай хоть договорить!"
+    },
+    {
+      "name": "Winning Ticket",
+      "text": "Прости, просто я так счастли-и-ива! Я-я..."
+    },
+    {
+      "name": "Winning Ticket",
+      "text": "Тайшин! Хаяхиде! Я вас ОБОЖА-А-АЮ!"
+    },
+    {
+      "name": "Biwa Hayahide",
+      "text": "Хе... Не только твой день рождения оказался\nмежду<n> нашими..."
+    },
+    {
+      "name": "Biwa Hayahide",
+      "text": "Ты и правда то самое связующее звено,<n> которое\nдержит нас вместе, Тикет."
+    }
+  ],
+  "no_wrap": true
+}

@@ -1,0 +1,53 @@
+{
+  "text_block_list": [
+    {
+      "name": "Matikanefukukitaru",
+      "text": "Мачи! Боюсь, ты... проклята!"
+    },
+    {
+      "name": "Matikanetannhauser",
+      "text": "Чтооо?!"
+    },
+    {
+      "name": "Matikanetannhauser",
+      "text": "А я-то думала, что у меня просто самая обычная<n>удача!\nДа ни за что! Что это за проклятие такое?!"
+    },
+    {
+      "name": "Matikanefukukitaru",
+      "text": "Согласно великой Cираоки, это<n>проклятие\n«неудачного момента»!"
+    },
+    {
+      "name": "Matikanetannhauser",
+      "text": "«Неудачного момента»? Что это<n>значит?! Я\nбуквально проклята на вечную<n>несвоевременность?"
+    },
+    {
+      "name": "Matikanefukukitaru",
+      "text": "Да, буквально!"
+    },
+    {
+      "name": "Matikanetannhauser",
+      "text": "Я так и знала... У меня было много моментов,<n>когда я\nдумала: «Почему именно сегодня?»"
+    },
+    {
+      "name": "Matikanetannhauser",
+      "text": "Фуку! Ты можешь что-нибудь с этим сделать?<n>\nПожалуйста, сними с меня это проклятие!"
+    },
+    {
+      "name": "Matikanefukukitaru",
+      "text": "Хе-хе-хе. Конечно могу! Как<n>думаешь, почему\nя вообще завела об этом речь?"
+    },
+    {
+      "name": "Matikanefukukitaru",
+      "text": "Всё потому, что я принесла святую воду<n>великой\nCираоки—"
+    },
+    {
+      "name": "Matikanefukukitaru",
+      "text": "...А? Я её забыла!"
+    },
+    {
+      "name": "Matikanetannhauser",
+      "text": "Почему именно сегодня?!"
+    }
+  ],
+  "no_wrap": true
+}

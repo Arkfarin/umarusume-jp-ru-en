@@ -1,0 +1,84 @@
+{
+  "no_wrap": true,
+  "text_block_list": [
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Наконец-то... этот день настал!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Путь был долгим и извилистым...<n> Хотя, на самом\nделе он был довольно<n> коротким. Ведь это же\nспринт."
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Тем не менее, последний рубеж<n>здесь!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Сегодня на Takamatsunomiya Kinen я<n>снова\nвстречусь с Флауэр!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Цель – победить с отрывом в 1000<n>корпусов!",
+      "choice_data_list": [
+        "A thousand!?"
+      ]
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "С такой потрясающей победой всё<n>будет, по сути,\nрешено!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Я пробьюсь БАКУСИНОМ на Tenno Sho<n> и Arima\nKinen!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "А это значит, что мне больше не<n>придётся\nучаствовать только в<n>спринтах!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Ведь так, Тренер?!",
+      "choice_data_list": [
+        "...Верно.",
+        "...Верно."
+      ]
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "У меня будет шанс снова<n>соревноваться, верно?!",
+      "choice_data_list": [
+        "Верно!",
+        "Верно!"
+      ]
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Я получила твоё слово! А теперь я<n>отбываю!"
+    },
+    {
+      "name": "Nishino Flower",
+      "text": "Ах, Бакусин-О. Мне так приятно—"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Нишино ФЛАУЭР!"
+    },
+    {
+      "name": "Nishino Flower",
+      "text": "Да?!"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Сегодня, отдавая дань уважения<n>моему титулу\nстаросты класса, я<n>одержу над тобой победу с\nотрывом в<n>1000 корпусов!"
+    },
+    {
+      "name": "Nishino Flower",
+      "text": "1000!?"
+    },
+    {
+      "name": "Sakura Bakushin O",
+      "text": "Да, 1000! Готовься!"
+    }
+  ]
+}

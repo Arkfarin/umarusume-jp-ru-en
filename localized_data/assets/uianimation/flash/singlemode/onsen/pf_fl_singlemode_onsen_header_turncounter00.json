@@ -1,0 +1,59 @@
+{
+  "windows": {
+    "bundle_name": "GEJYTKLS3ZV6URH77ITOTRKIFCGKQJCX"
+  },
+  "android": {
+    "bundle_name": "MOQB5CYMSSZRNXK3SRYN5O5UVFTKAFXO"
+  },
+  "data": {
+    "motion_parameter_list": {
+      "6": {
+        "text_param_list": {
+          "0": {
+            "text": "<size=19>ход(ов) осталось</size>"
+          }
+        }
+      },
+      "7": {
+        "text_param_list": {
+          "0": {
+            "text": "ход(ов)",
+            "scale": {
+              "x": 0.9,
+              "y": 0.9,
+              "z": 1.0
+            }
+          }
+        }
+      },
+      "12": {
+        "text_param_list": {
+          "0": {
+            "text": "Поздний"
+          }
+        }
+      },
+      "13": {
+        "text_param_list": {
+          "0": {
+            "text": "Comm. Bath\nafter turn end"
+          }
+        }
+      },
+      "16": {
+        "text_param_list": {
+          "0": {
+            "text": "ход(ов)"
+          }
+        }
+      },
+      "17": {
+        "text_param_list": {
+          "0": {
+            "text": "Comm. Bath in"
+          }
+        }
+      }
+    }
+  }
+}

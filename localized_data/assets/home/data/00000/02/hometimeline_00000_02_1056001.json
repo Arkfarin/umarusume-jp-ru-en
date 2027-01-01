@@ -1,0 +1,41 @@
+{
+  "text_block_list": [
+    {
+      "name": "Matikanefukukitaru",
+      "text": "Воя-я счастье! Хай-я везение! Спасибо,<n>Шираоки!"
+    },
+    {
+      "name": "Matikanefukukitaru",
+      "text": "Повторяй за мной!"
+    },
+    {
+      "name": "Taiki Shuttle",
+      "text": "Воя-я счаааастье! ☆ Хай-я везеееение!<n>☆ Спасибо,\nШираокиии! ☆"
+    },
+    {
+      "name": "Matikanefukukitaru",
+      "text": "Нет! Больше! Ты должна <i>верить</i><n>сильнее!"
+    },
+    {
+      "name": "Taiki Shuttle",
+      "text": "Ох, это японское заклинание очень<n>сложное!"
+    },
+    {
+      "name": "Taiki Shuttle",
+      "text": "Кстати, а что вообще означают эти<n>слова?"
+    },
+    {
+      "name": "Matikanefukukitaru",
+      "text": "Значат?! Что ж, позволь мне<n>перефразировать\nнемного..."
+    },
+    {
+      "name": "Matikanefukukitaru",
+      "text": "Да счастливым хлопкам! Больше никаких<n>забот\nвпереди! Вся слава великому<n>Шираоки! Благодарю!"
+    },
+    {
+      "name": "Taiki Shuttle",
+      "text": "Эм... Хорошо!"
+    }
+  ],
+  "no_wrap": true
+}
