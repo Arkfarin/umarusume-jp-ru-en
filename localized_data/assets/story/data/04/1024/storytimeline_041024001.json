@@ -1,0 +1,205 @@
+{
+  "no_wrap": true,
+  "text_block_list": [
+    {
+      "text": "Сегодня день отборочных испытаний. Подающие\nнадежды Умы академии участвуют в них, чтобы\nдоказать своё мастерство потенциальным\nтренерам, которые пришли посмотреть на них."
+    },
+    {
+      "text": "Интересуясь, что покажет эта новая партия\nновичков, я тоже направляюсь к ипподрому."
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Ну жеее! Я тоже хочу бежать! Пуститемеееняяя!"
+    },
+    {
+      "name": "Сотрудница ипподрома",
+      "text": "Маяно Топ Ган, please behave yourself.\nYou can't just run onto the\ntrack without\npermission! Goodness, you're too fast for\nyour own\ngood..."
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Мне всё равнооо! Я тоже хочу участвовать в\nзабегеее!"
+    },
+    {
+      "text": "A short distance away from the track, I\nspot Маяно Топ Ган and the\nrace\nattendant butting heads."
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Бе-бе-бе! Попробуй поймай! ...Ой?!"
+    },
+    {
+      "text": "Attempting to flee, Маяно Топ Ган\ndashes away, bumping into me\nin the\nprocess. Without so much as a second\nthought, I catch her\nmid-fall."
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Ух, прости! Ты в порядке?",
+      "choice_data_list": [
+        "I'm fine. Are you ok?",
+        "I'm fine. Are you ok?"
+      ]
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Я-я в порядке... спасибо, что поймалменя."
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Ehehe... You're actually pretty nice! You a\nnew Тренер? My name's\nMayano Top Gun!"
+    },
+    {
+      "name": "Серьезная Умамусумэ",
+      "text": "А, как удачно. Не присмотрите за ней,чтобы она\nне выбежала на трек? Буду оченьпризнательна.",
+      "choice_data_list": [
+        "Yes, I'll make sure."
+      ]
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Подожди, что-о-о? Зачем ты согласился?!"
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Я думала, ты <i>хороший</i> тренер!"
+    },
+    {
+      "name": "Нарита Брайан",
+      "text": "Что за шум?"
+    },
+    {
+      "name": "Сотрудница ипподрома",
+      "text": "Умы, время пришло. Пожалуйста,приготовьтесь\nк забегу!"
+    },
+    {
+      "name": "Нарита Брайан",
+      "text": "Хм... время пришло."
+    },
+    {
+      "text": "Though the whining and nagging\ncontinues, Маяно Топ Ган is\nunable to\nget her way, and the race proceeds\nwithout her."
+    },
+    {
+      "name": "Комментатор",
+      "text": "The racers are off to a fantastic start! All\neyes are on Нарита Брайан!\nWhat kind of\nperformance can we expect to see from\nher today?!"
+    },
+    {
+      "name": "Нарита Брайан",
+      "text": "…… I'm gonna shred you all."
+    },
+    {
+      "name": "Комментатор",
+      "text": "Look at her go! Нарита Брайан is closing in on\nthe front!"
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Оу, должно быть, здорово иметьвозможность\nбежать... Я тоже хотелабежать! Это так\nскууучно!"
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Эй, может, поболтаем о чём-нибудь? У тебяесть\nсмешные истории?"
+    },
+    {
+      "text": "Маяно Топ Ган continues to pester me,\nbut she suddenly shifts her\ngaze in the\ndirection of the course and mutters\nsomething under her\nbreath."
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "О боже, та пугающая девчонка, кажется,сейчас\nсделает <i>вжух</i>."
+    },
+    {
+      "name": "Нарита Брайан",
+      "text": "Time to end this……!"
+    },
+    {
+      "text": "Just as Маяно Топ Ган predicted, Narita\nBrian picks up her pace\nand bolts forward."
+    },
+    {
+      "text": "Как будто она знала, что произойдётдальше."
+    },
+    {
+      "text": "Это совпадение? Или что-то совсем иное?"
+    },
+    {
+      "name": "Комментатор",
+      "text": "Нарита Брайан is flying ahead! She's weaving\nher way through the other\nracers! Her eyes\nare set on first place!"
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Вау, она хороша!"
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Подожди, та Ума на втором месте..."
+    },
+    {
+      "text": "I hear Маяно Топ Ган, and without\nthinking, turn my attention\ntoward the\nsecond place runner."
+    },
+    {
+      "text": "С её текущей позиции, если она рассчитаетвремя\nверно, она могла бы помешать НаритеБраян\nобогнать её."
+    },
+    {
+      "text": "Если всё сделать успешно, она дажеполучит\nсвободный путь к финишной прямой."
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Если она сделает это вот так — <i>бах</i> — внужный\nмомент, ей останется только жать<i>вжух</i>, пока не\nдоберётся до финиша!"
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Нужный момент... а, сейчас!"
+    },
+    {
+      "name": "Нарита Брайан",
+      "text": "С дороги!"
+    },
+    {
+      "name": "Серьезная Умамусумэ",
+      "text": "Ва! Ни за что!"
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Оу, блин. Она всё испортила."
+    },
+    {
+      "text": "Хотя другая Умамусумэ упустила шансудержать\nлидерство, анализ ситуации МаяноТоп Ган был\nбезупречен."
+    },
+    {
+      "text": "Если бы бежала она, возможно, результат былбы\nдругим..."
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Ну же, почему <i>я</i> не могла сегодня бежать?!Это\nотстой!",
+      "choice_data_list": [
+        "What are you……?",
+        "What are you……?"
+      ]
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "А? Ты чего? Чего ты так на меня смотришь?"
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Не говори мне... Ты что, влюбился в меня по\nуши?! О боже, я правда <i>такая</i> милашка! ♪"
+    },
+    {
+      "text": "The race ended in a resounding victory for\nНарита Брайан."
+    },
+    {
+      "text": "Все тренеры толпятся вокруг неё, надеясь\nзаполучить такой многообещающий талант."
+    },
+    {
+      "text": "Я же, с другой стороны, думаю совсем о\nдругом..."
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "О боже, та пугающая девчонка, кажется,сейчас\nсделает <i>вжух</i>."
+    },
+    {
+      "name": "Маяно Топ Ган",
+      "text": "Если она сделает это вот так — <i>бах</i> — внужный\nмомент, ей останется только жать<i>вжух</i>, пока не\nдоберётся до финиша!"
+    },
+    {
+      "text": "Although Маяно Топ Ган may lack\neloquence, the young racer's\n\nunderstanding of the race and its\ncompetitors was on another level."
+    },
+    {
+      "text": "Не могу отделаться от ощущения, что я лишь\nмельком увидел скрытый в ней огромный\nпотенциал..."
+    }
+  ]
+}
